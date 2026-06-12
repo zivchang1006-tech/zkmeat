@@ -1,0 +1,237 @@
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+menuBtn?.addEventListener('click', () => nav.classList.toggle('hidden'));
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zeal Kingdom｜肉領域｜Global Meat Selection & Sourcing</title>
+  <meta name="description" content="Zeal Kingdom｜肉領域，專注於澳洲、美國、紐西蘭牛肉、豬肉與海鮮之國際肉品選品、代理買賣與供應鏈開發。Built on Passion for Quality." />
+  <meta name="keywords" content="Zeal Kingdom, 肉領域, 肉品進口, 牛肉代理, 澳洲牛, 美國牛, 紐西蘭牛, 豬肉, 海鮮, Meat Sourcing, Beef Sourcing" />
+  <meta property="og:title" content="Zeal Kingdom｜肉領域" />
+  <meta property="og:description" content="Built on Passion for Quality. 源於熱情，成於品質。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-cover.svg" />
+  <link rel="icon" href="assets/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0b0b0a',
+            gold: '#c8a96a',
+            cream: '#f7f3ea',
+            smoke: '#f3f0e8'
+          },
+          boxShadow: { soft: '0 24px 80px rgba(0,0,0,.16)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior:smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .glass { background: rgba(255,255,255,.12); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.22); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: .8s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-cream text-ink">
+  <header class="fixed top-0 z-50 w-full border-b border-white/10 bg-ink/80 text-white backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+      <a href="#home" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-full border border-gold text-gold font-bold">ZK</span>
+        <span><b>Zeal Kingdom</b><small class="block text-xs text-white/60">肉領域</small></span>
+      </a>
+      <button id="menuBtn" class="md:hidden rounded-full border border-white/20 px-3 py-2 text-sm">Menu</button>
+      <nav id="nav" class="hidden absolute left-0 top-[73px] w-full bg-ink px-5 pb-5 md:static md:block md:w-auto md:bg-transparent md:p-0">
+        <div class="flex flex-col gap-4 text-sm text-white/80 md:flex-row md:items-center">
+          <a href="#about" class="hover:text-gold">About</a>
+          <a href="#brands" class="hover:text-gold">Brands</a>
+          <a href="#products" class="hover:text-gold">Products</a>
+          <a href="#applications" class="hover:text-gold">Applications</a>
+          <a href="#news" class="hover:text-gold">News</a>
+          <a href="#contact" class="rounded-full bg-gold px-5 py-2 text-ink font-semibold hover:bg-white">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="relative min-h-screen overflow-hidden bg-ink pt-24 text-white">
+      <div class="absolute inset-0 opacity-45">
+        <img src="assets/ranch-equipment.svg" alt="Premium meat sourcing ranch equipment" class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/70 to-ink"></div>
+      <div class="relative mx-auto flex min-h-[calc(100vh-6rem)] max-w-7xl items-center px-5 py-16">
+        <div class="max-w-3xl reveal">
+          <p class="mb-5 inline-flex rounded-full border border-gold/40 px-4 py-2 text-sm text-gold">Global Meat Selection & Sourcing</p>
+          <h1 class="serif text-5xl font-bold leading-tight md:text-7xl">Zeal Kingdom<br><span class="text-gold">肉領域</span></h1>
+          <h2 class="mt-6 text-2xl font-semibold md:text-4xl">Built on Passion for Quality.</h2>
+          <p class="mt-4 max-w-2xl text-lg text-white/75">源於熱情，成於品質。為餐飲、飯店、批發與食品通路，挑選更適合市場的肉品來源。</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#contact" class="rounded-full bg-gold px-8 py-4 text-center font-bold text-ink hover:bg-white">立即詢價</a>
+            <a href="#products" class="rounded-full border border-white/25 px-8 py-4 text-center font-bold text-white hover:border-gold hover:text-gold">查看肉品種類</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="px-5 py-24">
+      <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
+        <div class="reveal">
+          <p class="text-sm font-bold uppercase tracking-[.25em] text-gold">About Us</p>
+          <h2 class="serif mt-4 text-4xl font-bold md:text-5xl">We Source Beyond Borders.</h2>
+          <p class="mt-6 text-lg leading-8 text-black/65">Zeal Kingdom｜肉領域專注於國際肉品代理買賣與供應鏈開發，協助客戶依照市場需求、價格區間、規格與應用場景，挑選最合適的牛肉、豬肉、羊肉與海鮮產品。</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 reveal">
+          <div class="rounded-3xl bg-white p-7 shadow-soft"><b class="text-3xl text-gold">AU</b><p class="mt-3 font-bold">Australia Beef</p><p class="text-sm text-black/55">Wagyu, Angus, grass-fed options.</p></div>
+          <div class="rounded-3xl bg-white p-7 shadow-soft"><b class="text-3xl text-gold">US</b><p class="mt-3 font-bold">U.S. Beef</p><p class="text-sm text-black/55">Angus, grain-fed, chilled & frozen.</p></div>
+          <div class="rounded-3xl bg-white p-7 shadow-soft"><b class="text-3xl text-gold">NZ</b><p class="mt-3 font-bold">New Zealand</p><p class="text-sm text-black/55">Natural, clean source positioning.</p></div>
+          <div class="rounded-3xl bg-white p-7 shadow-soft"><b class="text-3xl text-gold">SEA</b><p class="mt-3 font-bold">Seafood</p><p class="text-sm text-black/55">Food service and wholesale supply.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ink px-5 py-24 text-white">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl reveal">
+          <p class="text-sm font-bold uppercase tracking-[.25em] text-gold">Services</p>
+          <h2 class="serif mt-4 text-4xl font-bold md:text-5xl">Professional. Precise. Reliable.</h2>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-4">
+          <div class="glass rounded-3xl p-7 reveal"><h3 class="text-xl font-bold">Meat Selection</h3><p class="mt-3 text-white/65">依照用途、規格與價格帶精準選品。</p></div>
+          <div class="glass rounded-3xl p-7 reveal"><h3 class="text-xl font-bold">Global Sourcing</h3><p class="mt-3 text-white/65">澳洲、美國、紐西蘭與其他來源開發。</p></div>
+          <div class="glass rounded-3xl p-7 reveal"><h3 class="text-xl font-bold">Brand Agency</h3><p class="mt-3 text-white/65">協助國際品牌導入台灣市場。</p></div>
+          <div class="glass rounded-3xl p-7 reveal"><h3 class="text-xl font-bold">Market Insight</h3><p class="mt-3 text-white/65">提供通路、行情與市場應用建議。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brands" class="px-5 py-24">
+      <div class="mx-auto max-w-7xl reveal">
+        <p class="text-sm font-bold uppercase tracking-[.25em] text-gold">Brands</p>
+        <h2 class="serif mt-4 text-4xl font-bold md:text-5xl">Featured Brand Portfolio</h2>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <div class="rounded-2xl bg-white p-6 text-center font-bold shadow-sm">Sher Wagyu</div>
+          <div class="rounded-2xl bg-white p-6 text-center font-bold shadow-sm">Westholme</div>
+          <div class="rounded-2xl bg-white p-6 text-center font-bold shadow-sm">Pardoo</div>
+          <div class="rounded-2xl bg-white p-6 text-center font-bold shadow-sm">Obsidian Black</div>
+          <div class="rounded-2xl bg-white p-6 text-center font-bold shadow-sm">Five Founders</div>
+          <div class="rounded-2xl bg-white p-6 text-center font-bold shadow-sm">AACO</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="bg-smoke px-5 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal">
+          <p class="text-sm font-bold uppercase tracking-[.25em] text-gold">Products</p>
+          <h2 class="serif mt-4 text-4xl font-bold md:text-5xl">What We Source</h2>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-4">
+          <article class="overflow-hidden rounded-3xl bg-white shadow-soft reveal"><img src="assets/beef-cuts.svg" alt="Beef cuts" class="h-56 w-full object-cover"><div class="p-7"><h3 class="text-2xl font-bold">Beef</h3><p class="mt-3 text-black/60">Ribeye, Striploin, Short Rib, Brisket, Tenderloin.</p></div></article>
+          <article class="overflow-hidden rounded-3xl bg-white shadow-soft reveal"><img src="assets/pork.svg" alt="Pork sourcing" class="h-56 w-full object-cover"><div class="p-7"><h3 class="text-2xl font-bold">Pork</h3><p class="mt-3 text-black/60">Food service, wholesale and processing use.</p></div></article>
+          <article class="overflow-hidden rounded-3xl bg-white shadow-soft reveal"><img src="assets/lamb.svg" alt="Lamb sourcing" class="h-56 w-full object-cover"><div class="p-7"><h3 class="text-2xl font-bold">Lamb</h3><p class="mt-3 text-black/60">Premium lamb items for diversified channels.</p></div></article>
+          <article class="overflow-hidden rounded-3xl bg-white shadow-soft reveal"><img src="assets/seafood.svg" alt="Seafood sourcing" class="h-56 w-full object-cover"><div class="p-7"><h3 class="text-2xl font-bold">Seafood</h3><p class="mt-3 text-black/60">Selected seafood products for business buyers.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="applications" class="px-5 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-8 md:grid-cols-2 md:items-end">
+          <div class="reveal"><p class="text-sm font-bold uppercase tracking-[.25em] text-gold">Applications</p><h2 class="serif mt-4 text-4xl font-bold md:text-5xl">Built for Business Buyers.</h2></div>
+          <p class="text-lg leading-8 text-black/60 reveal">我們協助不同業態找到適合的產品規格，讓採購更有效率，供應更穩定。</p>
+        </div>
+        <div class="mt-10 grid gap-4 md:grid-cols-5">
+          <div class="rounded-3xl border border-black/10 bg-white p-7 reveal">Restaurant</div>
+          <div class="rounded-3xl border border-black/10 bg-white p-7 reveal">Hotel</div>
+          <div class="rounded-3xl border border-black/10 bg-white p-7 reveal">Food Service</div>
+          <div class="rounded-3xl border border-black/10 bg-white p-7 reveal">Wholesaler</div>
+          <div class="rounded-3xl border border-black/10 bg-white p-7 reveal">Retail</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="bg-ink px-5 py-24 text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
+        <div class="reveal"><p class="text-sm font-bold uppercase tracking-[.25em] text-gold">Quick Quote</p><h2 class="serif mt-4 text-4xl font-bold md:text-5xl">Estimate Your Inquiry.</h2><p class="mt-5 text-white/65">可作為簡易詢價互動區，客戶調整數量後金額會即時更新。</p></div>
+        <div class="rounded-3xl bg-white p-7 text-ink shadow-soft reveal">
+          <label class="text-sm font-bold">產品類型</label>
+          <select id="productSelect" class="mt-2 w-full rounded-xl border p-3"><option value="420">U.S. Choice Ribeye / kg</option><option value="780">Australian Wagyu Striploin / kg</option><option value="260">Pork Belly / kg</option><option value="520">Premium Seafood / kg</option></select>
+          <label class="mt-5 block text-sm font-bold">數量 KG</label>
+          <input id="qtyInput" type="number" min="1" value="10" class="mt-2 w-full rounded-xl border p-3" />
+          <div class="mt-6 rounded-2xl bg-cream p-5"><p class="text-sm text-black/50">Estimated Amount</p><p id="totalAmount" class="mt-2 text-3xl font-bold text-gold">NT$ 4,200</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="px-5 py-24">
+      <div class="mx-auto max-w-7xl reveal">
+        <p class="text-sm font-bold uppercase tracking-[.25em] text-gold">News</p>
+        <h2 class="serif mt-4 text-4xl font-bold md:text-5xl">Latest Insights</h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <article class="rounded-3xl bg-white p-7 shadow-sm"><p class="text-sm text-gold">Market</p><h3 class="mt-3 text-xl font-bold">澳洲和牛市場趨勢</h3><p class="mt-3 text-black/55">掌握品牌、規格與通路需求變化。</p></article>
+          <article class="rounded-3xl bg-white p-7 shadow-sm"><p class="text-sm text-gold">Trade Show</p><h3 class="mt-3 text-xl font-bold">食品展觀察</h3><p class="mt-3 text-black/55">從供應鏈、品牌展示到市場定位。</p></article>
+          <article class="rounded-3xl bg-white p-7 shadow-sm"><p class="text-sm text-gold">Sourcing</p><h3 class="mt-3 text-xl font-bold">美國牛肉供應分析</h3><p class="mt-3 text-black/55">選品策略與品牌代理機會。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-ink px-5 py-24 text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
+        <div class="reveal"><p class="text-sm font-bold uppercase tracking-[.25em] text-gold">Contact</p><h2 class="serif mt-4 text-4xl font-bold md:text-5xl">Let’s Build Something Great Together.</h2><p class="mt-5 text-white/65">歡迎餐飲、飯店、批發與品牌供應商洽詢合作。</p><div class="mt-8 space-y-3 text-white/80"><p>Instagram：@zk.selection</p><p>Email：info@zealkingdom.com</p><p>LINE：請替換為你的 LINE ID</p><p>Phone：請替換為你的電話</p></div></div>
+        <form class="glass rounded-3xl p-7 reveal" onsubmit="event.preventDefault(); alert('感謝詢問！請將此表單串接 Email 或 Google Form。');">
+          <input class="mb-4 w-full rounded-xl border border-white/20 bg-white/10 p-4 placeholder:text-white/45" placeholder="公司名稱" required>
+          <input class="mb-4 w-full rounded-xl border border-white/20 bg-white/10 p-4 placeholder:text-white/45" placeholder="聯絡人 / 職稱" required>
+          <input class="mb-4 w-full rounded-xl border border-white/20 bg-white/10 p-4 placeholder:text-white/45" placeholder="Email / LINE / Phone" required>
+          <textarea class="mb-4 h-32 w-full rounded-xl border border-white/20 bg-white/10 p-4 placeholder:text-white/45" placeholder="想詢問的產品、品牌或規格"></textarea>
+          <button class="w-full rounded-full bg-gold px-8 py-4 font-bold text-ink hover:bg-white">送出詢價</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black px-5 py-8 text-center text-sm text-white/50">© 2026 Zeal Kingdom｜肉領域. Built on Passion for Quality.</footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
+
+
+const productSelect = document.getElementById('productSelect');
+const qtyInput = document.getElementById('qtyInput');
+const totalAmount = document.getElementById('totalAmount');
+function updateTotal() {
+  if (!productSelect || !qtyInput || !totalAmount) return;
+  const price = Number(productSelect.value || 0);
+  const qty = Math.max(1, Number(qtyInput.value || 1));
+  totalAmount.textContent = new Intl.NumberFormat('zh-TW', {
+    style: 'currency', currency: 'TWD', maximumFractionDigits: 0
+  }).format(price * qty);
+}
+productSelect?.addEventListener('change', updateTotal);
+qtyInput?.addEventListener('input', updateTotal);
+updateTotal();
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#0b0b0a"/><text x="60" y="72" text-anchor="middle" font-size="38" font-family="Arial" font-weight="700" fill="#c8a96a">ZK</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0b0b0a"/><circle cx="980" cy="120" r="220" fill="#c8a96a" opacity=".25"/><text x="90" y="255" font-size="88" font-family="Georgia" font-weight="700" fill="#fff">Zeal Kingdom</text><text x="90" y="340" font-size="52" font-family="Arial" fill="#c8a96a">肉領域</text><text x="90" y="430" font-size="38" font-family="Arial" fill="#f7f3ea">Built on Passion for Quality.</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0b0a"/><stop offset="1" stop-color="#c8a96a"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="920" cy="180" r="180" fill="#fff" opacity=".12"/><rect x="100" y="470" width="1000" height="120" rx="60" fill="#fff" opacity=".12"/><text x="90" y="140" font-size="56" font-family="Georgia" font-weight="700" fill="#fff">ZEAL KINGDOM</text><text x="90" y="210" font-size="28" font-family="Arial" fill="#f7f3ea">Premium Meat Selection & Sourcing</text><text x="90" y="690" font-size="36" font-family="Arial" fill="#fff" opacity=".75">ranch-equipment</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0b0a"/><stop offset="1" stop-color="#c8a96a"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="920" cy="180" r="180" fill="#fff" opacity=".12"/><rect x="100" y="470" width="1000" height="120" rx="60" fill="#fff" opacity=".12"/><text x="90" y="140" font-size="56" font-family="Georgia" font-weight="700" fill="#fff">ZEAL KINGDOM</text><text x="90" y="210" font-size="28" font-family="Arial" fill="#f7f3ea">Premium Meat Selection & Sourcing</text><text x="90" y="690" font-size="36" font-family="Arial" fill="#fff" opacity=".75">beef-cuts</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0b0a"/><stop offset="1" stop-color="#c8a96a"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="920" cy="180" r="180" fill="#fff" opacity=".12"/><rect x="100" y="470" width="1000" height="120" rx="60" fill="#fff" opacity=".12"/><text x="90" y="140" font-size="56" font-family="Georgia" font-weight="700" fill="#fff">ZEAL KINGDOM</text><text x="90" y="210" font-size="28" font-family="Arial" fill="#f7f3ea">Premium Meat Selection & Sourcing</text><text x="90" y="690" font-size="36" font-family="Arial" fill="#fff" opacity=".75">pork</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0b0a"/><stop offset="1" stop-color="#c8a96a"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="920" cy="180" r="180" fill="#fff" opacity=".12"/><rect x="100" y="470" width="1000" height="120" rx="60" fill="#fff" opacity=".12"/><text x="90" y="140" font-size="56" font-family="Georgia" font-weight="700" fill="#fff">ZEAL KINGDOM</text><text x="90" y="210" font-size="28" font-family="Arial" fill="#f7f3ea">Premium Meat Selection & Sourcing</text><text x="90" y="690" font-size="36" font-family="Arial" fill="#fff" opacity=".75">lamb</text></svg>
